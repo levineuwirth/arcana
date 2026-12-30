@@ -681,7 +681,9 @@ class Engine:
 
     @functools.cache
     def variants(self) -> frozenset:
-        """Every name in the bodies of `enum KeywordAbility` and `enum Effect`."""
+        """Every name in the bodies of `enum KeywordAbility` and `enum Effect`.
+        A keyword that nothing else in the engine names is left out: it is a
+        word that does nothing (Offspring)."""
         names = set()
         for enum in ("KeywordAbility", "Effect"):
             text = self.text()
@@ -693,7 +695,12 @@ class Engine:
             while depth and i < len(text):
                 depth += (text[i] == "{") - (text[i] == "}")
                 i += 1
-            names |= set(re.findall(r"(?<![:\w])([A-Z]\w*)\s*(?=[,({\n])", text[start:i]))
+            found = set(re.findall(r"(?<![:\w])([A-Z]\w*)\s*(?=[,({\n])", text[start:i]))
+            if enum == "KeywordAbility":
+                # The glossary only says what a keyword means to a player.
+                used = set(re.findall(r'(?<!")\b[A-Z]\w*\b(?!")', text[:start] + text[i:]))
+                found &= used
+            names |= found
         return frozenset(names)
 
     @functools.cache

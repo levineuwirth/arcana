@@ -9,18 +9,15 @@
 //!   Werewolves you control have menace.
 //!   At the beginning of each upkeep, if a player cast two or more spells last turn,
 //!   transform.
-//!
-//! GAPs:
-//! - Back face "Werewolves you control have menace": a static anthem-style ability
-//!   granting menace to a subtype across the board is not expressible; not modeled.
 
-use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
-use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::mana::ManaCost;
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
+use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -65,15 +62,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             power: Some(PtValue::Fixed(3)),
             toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::DoubleStrike],
-            // GAP: "Werewolves you control have menace" — static board-wide anthem
-            //   granting menace to a subtype; not expressible.
             ..Default::default()
         },
         spell_ability: None,
     };
 
+    // The back face: "Werewolves you control have menace."
+    let werewolves = ObjectFilter::permanent()
+        .with_subtype_sym(werewolf)
+        .controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                werewolves,
+                KeywordAbility::Menace,
+                Duration::WhileSourceShowsFace(1),
+            )])
             .with_transform_back(back)
             // Front (face 0): if no spells were cast last turn, transform.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -106,14 +111,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn if_no_spells_last_turn(s: &GameState, _src: ObjectId, _you: PlayerId, _reg: &CardRegistry) -> bool {
+fn if_no_spells_last_turn(
+    s: &GameState,
+    _src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
     conditions::no_spells_cast_last_turn(s)
 }
 
-fn if_two_or_more_last_turn(s: &GameState, _src: ObjectId, _you: PlayerId, _reg: &CardRegistry) -> bool {
+fn if_two_or_more_last_turn(
+    s: &GameState,
+    _src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
     conditions::a_player_cast_two_or_more_last_turn(s)
 }
 
 fn transform_self(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::Transform { target: trig.source }]
+    vec![Effect::Transform {
+        target: trig.source,
+    }]
 }

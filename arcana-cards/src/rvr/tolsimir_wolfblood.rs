@@ -5,18 +5,18 @@
 //! "Other white creatures you control get +1/+1."
 //! "{T}: Create Voja, a legendary 2/2 green and white Wolf creature token."
 //!
-//! The two static anthems are continuous statics with no expressible
-//! primitive — GAP'd. The {T} token-maker is wired (the token's
-//! "legendary" supertype is not representable on a TokenDefinition).
+//! GAP: the Wolf is not legendary; `TokenDefinition` has no supertypes.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -28,9 +28,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elf);
     subtypes.0.insert(warrior);
-
-    // GAP: "Other green creatures you control get +1/+1" — static anthem.
-    // GAP: "Other white creatures you control get +1/+1" — static anthem.
 
     let chars = Characteristics {
         name,
@@ -44,26 +41,48 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other green creatures you control get +1/+1."
+    let other_green = ObjectFilter::creature()
+        .with_colors(ColorSet::green())
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    // "Other white creatures you control get +1/+1."
+    let other_white = ObjectFilter::creature()
+        .with_colors(ColorSet::white())
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
-            text: "{T}: Create Voja, a legendary 2/2 green and white Wolf creature token.".into(),
-            cost: ActivationCost::tap_only(),
-            target_requirements: Vec::new(),
-            is_mana_ability: false,
-            is_loyalty_ability: false,
-            activation_zone: ActivationZone::Battlefield,
-            is_instant_speed: true,
-            face_gate: None,
-            effect: create_voja,
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_green,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_white,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{T}: Create Voja, a legendary 2/2 green and white Wolf creature token."
+                    .into(),
+                cost: ActivationCost::tap_only(),
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: create_voja,
+            }),
     )
 }
 
-fn create_voja(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
+fn create_voja(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let voja = reg.interner().lookup("Voja").unwrap_or_default();
     let wolf = reg.interner().lookup("Wolf").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();

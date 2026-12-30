@@ -7,15 +7,10 @@
 //!  Bronze Guardian's power is equal to the number of artifacts you
 //!  control."
 //!
-//! Double strike and Ward {2} are keywords. "Other artifacts you control
-//! have ward {2}" is a static keyword-granting buff with no demonstrated
-//! hook on this shape — GAP. The characteristic-defining "power equal to the
+//! Double strike and Ward {2} are keywords. The characteristic-defining "power equal to the
 //! number of artifacts you control" is set at Layer 7a by a printed static
 //! (scalar compute); toughness is the printed fixed 5, returned
 //! unchanged so the 7a SET preserves it.
-
-// GAP (static): "Other artifacts you control have ward {2}" — no
-// keyword-granting anthem hook on this shape.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -23,6 +18,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -53,8 +49,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         cda_pt,
         Duration::WhileSourceOnBattlefield,
     )];
+    // "Other artifacts you control have ward {2}."
+    let other_artifacts = ObjectFilter::permanent()
+        .with_types(TypeLine::ARTIFACT.into())
+        .excluding_source()
+        .controlled_by(ControllerConstraint::You);
     reg.register(
-        CardDefinition::new(name, chars).with_static(star),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                other_artifacts,
+                KeywordAbility::Ward(ManaCost::parse("{2}").expect("valid cost")),
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_static(star),
     )
 }
 

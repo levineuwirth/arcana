@@ -3,26 +3,19 @@
 //! Rundvelt Hordemaster — `{1}{R}` 1/1 red Goblin Warrior.
 //!
 //! Oracle:
-//! * Other Goblins you control get +1/+1. — GAP: static continuous anthem,
-//!   not a triggered/activated ability.
+//! * Other Goblins you control get +1/+1.
 //! * Whenever this creature or another Goblin you control dies, exile the top
-//!   card of your library; if it's a Goblin creature card you may cast it
-//!   until the end of your next turn.
-//!
-//! The death trigger fires on any Goblin you control (this card included)
-//! moving from battlefield to graveyard. The payload is modeled with
-//! `Effect::ImpulseExile { count: 1 }` (exile the top card, you may play it) —
-//! a documented fidelity gap: it doesn't restrict the playable card to a
-//! Goblin creature, and the play window is "this turn" rather than "until end
-//! of your next turn".
+//!   card of your library. If it's a Goblin creature card, you may cast that
+//!   card until the end of your next turn.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -37,8 +30,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(goblin);
     subtypes.0.insert(warrior);
 
-    let goblin_filter = script::subtype_filter(reg, "Goblin")
-        .controlled_by(ControllerConstraint::You);
+    let goblin_filter =
+        script::subtype_filter(reg, "Goblin").controlled_by(ControllerConstraint::You);
 
     let chars = Characteristics {
         name,
@@ -51,10 +44,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Other Goblins you control get +1/+1" — pure static anthem.
-
+    // "Other Goblins you control get +1/+1."
+    let other_goblins = ObjectFilter::permanent()
+        .with_subtype_sym(goblin)
+        .excluding_source()
+        .controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_goblins,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
@@ -71,10 +74,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn exile_top_may_cast(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: trig.controller, count: 1 }]
+fn exile_top_may_cast(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let you = trig.controller;
+    let Some(&top) = state.player(you).library_top_to_bottom.first() else {
+        return Vec::new();
+    };
+    let goblin = script::subtype_filter(reg, "Goblin").with_types(TypeLine::CREATURE.into());
+    if state
+        .objects
+        .get(top)
+        .is_some_and(|card| goblin.matches(card, state, you))
+    {
+        vec![Effect::ExileTopMayPlay {
+            player: you,
+            count: 1,
+            until: PlayUntil::EndOfYourNextTurn,
+        }]
+    } else {
+        vec![Effect::ExilePermanent { target: top }]
+    }
 }

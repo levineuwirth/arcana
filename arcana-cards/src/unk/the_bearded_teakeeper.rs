@@ -5,10 +5,10 @@
 //!  Foods you control have 'Scald — {2}, {T}, Sacrifice this artifact: It
 //!  deals 2 damage to target opponent.'"
 //!
-//! GAP (static): the "Foods you control have '<Scald activated ability>'"
-//! ability-granting anthem is a continuous static with no triggered/activated
-//! expression. "Food" is also not a usable KeywordAbility variant, so keywords
-//! stays empty.
+//! GAP: "Foods you control have 'Scald …'". `filtered_grant_activated` can
+//! grant it, but the engine reads the targets of a resolving ability off the
+//! card that has it, finds none for a granted ability, and counters it: the
+//! Food would be sacrificed for nothing.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;

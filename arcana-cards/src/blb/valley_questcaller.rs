@@ -5,12 +5,12 @@
 //! Oracle:
 //! * Whenever one or more other Rabbits, Bats, Birds, and/or Mice you control
 //!   enter, scry 1.
-//! * Other Rabbits, Bats, Birds, and Mice you control get +1/+1. (static
-//!   anthem — GAP: not expressible.)
+//! * Other Rabbits, Bats, Birds, and Mice you control get +1/+1.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -42,19 +42,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Trigger filter: a creature you control of one of the named subtypes.
-    // ("one or more ... enter" is approximated by firing per matching
-    // creature.)
-    let kindred_filter = ObjectFilter::creature()
-        .controlled_by(ControllerConstraint::You)
-        .with_subtypes_any(vec![rabbit, bat, bird, mouse]);
-
+    // GAP: "one or more ... enter". It triggers for each of them; nothing says
+    // which permanents entered at the same time.
+    // "Other Rabbits, Bats, Birds, and Mice you control get +1/+1."
+    let other_kin = ObjectFilter::permanent()
+        .with_subtypes_any(vec![rabbit, bat, bird, mouse])
+        .excluding_source()
+        .controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_kin.clone(),
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: kindred_filter.excluding_source(),
+                    filter: other_kin,
                     from: None,
                     to: Zone::Battlefield,
                 },
@@ -65,14 +72,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-    // GAP: "Other Rabbits, Bats, Birds, and Mice you control get +1/+1." —
-    // static anthem is not expressible with the demonstrated API.
 }
 
-fn scry_one(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::Scry { player: trig.controller, count: 1 }]
+fn scry_one(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Scry {
+        player: trig.controller,
+        count: 1,
+    }]
 }

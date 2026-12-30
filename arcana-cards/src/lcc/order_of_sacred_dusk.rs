@@ -5,9 +5,11 @@
 //! have exalted.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,7 +38,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other Vampires you control have exalted" — keyword-granting
-    // anthem is a continuous ability, not a triggered/activated ability.
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Vampires you control have exalted."
+    let other_vampires = ObjectFilter::permanent()
+        .with_subtype_sym(vampire)
+        .excluding_source()
+        .controlled_by(ControllerConstraint::You);
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            other_vampires,
+            KeywordAbility::Exalted,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

@@ -5,17 +5,14 @@
 //!
 //! Oracle:
 //! * Menace, prowess
-//! * Other Allies you control have menace and prowess.  (static — GAP)
+//! * Other Allies you control have menace and prowess.
 //! * Whenever you cast a noncreature spell, create a 1/1 white Ally
 //!   creature token.
-//!
-//! Menace and prowess are keywords. GAP:
-//! * "Other Allies you control have menace and prowess" is a static
-//!   continuous anthem, not expressible via a trigger/activation.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -48,11 +45,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Other Allies you control have menace and prowess" — static
-    // continuous anthem, no triggered/activated hook expresses it.
-
+    // "Other Allies you control have menace and prowess."
+    let other_allies = ObjectFilter::permanent()
+        .with_subtype_sym(ally)
+        .excluding_source()
+        .controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::filtered_keyword(
+                    NULL_OBJECT_ID,
+                    other_allies.clone(),
+                    KeywordAbility::Menace,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+                ContinuousEffect::filtered_keyword(
+                    NULL_OBJECT_ID,
+                    other_allies,
+                    KeywordAbility::Prowess,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {

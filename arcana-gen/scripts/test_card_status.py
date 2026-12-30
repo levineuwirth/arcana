@@ -64,7 +64,9 @@ EXPECTED = textwrap.dedent("""\
 ENGINE = textwrap.dedent("""\
     pub enum ContinuousEffectKind { FilteredPump, AnthemForController }
     // Echo is not here: pub enum Nothing { Echo }
-    pub enum KeywordAbility { Flying, Kicker(ManaCost), }
+    pub enum KeywordAbility { Flying, Kicker(ManaCost), Offspring(ManaCost), }
+    fn uses(k: &KeywordAbility) { matches!(k, KeywordAbility::Flying | KeywordAbility::Kicker(_)); }
+    const GLOSSARY: &[&str] = &["Offspring"];
     pub enum Effect { DrawCards { n: u32 }, }
     """)
 
@@ -197,6 +199,11 @@ class List(unittest.TestCase):
             ('GAP: "its activated abilities can\'t be activated" has no builder.', "cant-activate"),
         ]:
             self.assertIn((tag, cs.OPEN), cs.tag_notes([note], cs.all_tags(), engine), note)
+
+    def test_a_keyword_nothing_reads_is_not_there(self):
+        engine = cs.Engine(self.repo / "arcana-core/src")
+        self.assertIn("Kicker", engine.variants())
+        self.assertNotIn("Offspring", engine.variants())
 
     def test_a_card_named_sneak_does_not_ask_for_the_keyword(self):
         engine = cs.Engine(self.repo / "arcana-core/src")

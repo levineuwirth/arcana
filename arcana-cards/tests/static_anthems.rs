@@ -30,14 +30,14 @@ use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
-use arcana_core::mana::ManaUnit;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetChoice;
 use arcana_core::turn::{Phase, Step};
 use arcana_core::types::{
-    ColorSet, CounterKind, ManaColor, PlayerId, PtValue, SmallString, SubtypeSet, TypeLine,
+    ColorSet, CounterKind, ManaColor, PlayerId, PtValue, SmallString, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -103,6 +103,10 @@ fn color(i: u8) -> ColorSet {
 fn keyword(word: &str) -> KeywordAbility {
     match word {
         "deathtouch" => KeywordAbility::Deathtouch,
+        "exalted" => KeywordAbility::Exalted,
+        "lifelink" => KeywordAbility::Lifelink,
+        "prowess" => KeywordAbility::Prowess,
+        "ward-{2}" => KeywordAbility::Ward(ManaCost::parse("{2}").unwrap()),
         "double-strike" => KeywordAbility::DoubleStrike,
         "first-strike" => KeywordAbility::FirstStrike,
         "flying" => KeywordAbility::Flying,
@@ -126,6 +130,7 @@ struct Sentence {
     whose: Whose,
     creature: bool,
     artifact: bool,
+    legendary: bool,
     flying: bool,
     multicolored: bool,
     token: Option<bool>,
@@ -135,6 +140,9 @@ struct Sentence {
     types: Vec<&'static str>,
     pt: (i32, i32),
     gives: Vec<KeywordAbility>,
+    /// "Lose flying". That they "can't have or gain" it is not asked here: the
+    /// engine can't say it, and the cards have a GAP note for it.
+    takes: Vec<KeywordAbility>,
 }
 
 /// Read a row. A word that means nothing here is a panic: the sentence asks
@@ -145,9 +153,18 @@ fn read(row: &'static str) -> Sentence {
     let types: Vec<&str> = cells.next().map(|t| t.split('|').collect()).unwrap_or_default();
     let mut r = Sentence {
         card, types, other: false, whose: Whose::Anyones, creature: false, artifact: false,
-        flying: false, multicolored: false, token: None, color: None, not_color: None, counter: None, pt: (0, 0), gives: Vec::new(),
+        legendary: false, flying: false, multicolored: false, token: None, color: None, not_color: None,
+        counter: None, pt: (0, 0), gives: Vec::new(), takes: Vec::new(),
     };
     let text = text.strip_suffix('.').unwrap_or_else(|| panic!("{card}: a sentence"));
+    let (text, lose) = match text.split_once(" lose ") {
+        None => (text.to_string(), false),
+        Some((group, what)) => {
+            let (word, never) = what.split_once(" and can't have or gain ").expect("lose it for good");
+            assert_eq!(word, never);
+            (format!("{group} have {word}"), true)
+        }
+    };
     let (group, gives) = [" get ", " gets ", " has ", " have "].iter()
         .filter_map(|verb| text.split_once(verb)).min_by_key(|(group, _)| group.len())
         .unwrap_or_else(|| panic!("{card}: no verb in {text}"));
@@ -165,7 +182,8 @@ fn read(row: &'static str) -> Sentence {
     r.multicolored = said("multicolored");
     if said("nontoken") { r.token = Some(false); }
     if said("tokens") { r.token = Some(true); }
-    r.artifact = said("artifact");
+    r.legendary = said("legendary");
+    r.artifact = said("artifacts") || said("artifact");
     r.creature = said("creatures") || said("creature");
     r.other = said("other");
     for (word, i) in COLORS {
@@ -175,13 +193,14 @@ fn read(row: &'static str) -> Sentence {
     let named = |word: &str| r.types.iter().any(|t| {
         let t = t.to_lowercase();
         word == t || word == t.clone() + "s" || (word == "mice" && t == "mouse")
+            || t.strip_suffix("us").is_some_and(|stem| word == stem.to_string() + "i")
             || t.strip_suffix('y').is_some_and(|stem| word == stem.to_string() + "ies")
             || t.strip_suffix('f').is_some_and(|stem| word == stem.to_string() + "ves")
     });
     for word in group.split([' ', ',']).filter(|w| !w.is_empty()) {
         assert!(matches!(word, "each" | "and") || named(word), "{card}: what is {word:?} in {text:?}");
     }
-    let gives = gives.replace(" strike", "-strike");
+    let gives = gives.replace(" strike", "-strike").replace("ward ", "ward-");
     for word in gives.split([' ', ',']).filter(|w| !w.is_empty()) {
         match word.split_once('/') {
             Some((p, t)) => r.pt = (p.parse().expect("power"), t.parse().expect("toughness")),
@@ -189,6 +208,7 @@ fn read(row: &'static str) -> Sentence {
             None => r.gives.push(keyword(word)),
         }
     }
+    if lose { r.takes = std::mem::take(&mut r.gives); }
     r
 }
 
@@ -217,6 +237,7 @@ fn reaches(r: &Sentence, s: &GameState, id: ObjectId, source: ObjectId) -> bool 
         }
         && (!r.creature || c.types.is_creature())
         && (!r.artifact || c.types.0 & TypeLine::ARTIFACT != 0)
+        && (!r.legendary || o.characteristics.supertypes.0 & SupertypeSet::LEGENDARY != 0)
         && (!r.flying || c.keywords.contains(&KeywordAbility::Flying))
         && (!r.multicolored || c.colors.0.count_ones() > 1)
         && r.token.is_none_or(|token| o.is_token == token)
@@ -249,12 +270,19 @@ fn wanted(card: &[Sentence], s: &GameState, id: ObjectId, sources: &[ObjectId]) 
     let fixed = |v: &Option<PtValue>| match v { Some(PtValue::Fixed(n)) => *n, _ => 0 };
     let counters = o.count_counters(CounterKind::PlusOnePlusOne) as i32;
     let (mut p, mut t) = (fixed(&o.characteristics.power) + counters, fixed(&o.characteristics.toughness) + counters);
+    if o.characteristics.power == Some(PtValue::Star) {
+        // Bronze Guardian, the one `*` in the list: the artifacts its
+        // controller has.
+        p = s.objects.objects_in_zone(Zone::Battlefield).filter(|other| other.controller == o.controller
+            && other.characteristics.types.0 & TypeLine::ARTIFACT != 0).count() as i32;
+    }
     let mut keywords = o.characteristics.keywords.clone();
     for &source in sources {
         for r in card.iter().filter(|r| reaches(r, s, id, source)) {
             p += r.pt.0;
             t += r.pt.1;
             keywords.extend(r.gives.iter().cloned());
+            keywords.retain(|k| !r.takes.contains(k));
         }
     }
     (o.characteristics.types.is_creature().then_some((p, t)), words(&keywords))
@@ -270,7 +298,8 @@ struct Probe {
     types: TypeLine,
     subtype: &'static str,
     colors: ColorSet,
-    flying: bool,
+    legendary: bool,
+    has: Vec<KeywordAbility>,
     counter: Option<CounterKind>,
 }
 
@@ -283,7 +312,8 @@ fn fitting(r: &Sentence) -> Vec<Probe> {
         types: TypeLine(TypeLine::CREATURE | if r.artifact { TypeLine::ARTIFACT } else { 0 }),
         subtype,
         colors: r.color.unwrap_or(ColorSet::colorless()),
-        flying: r.flying,
+        legendary: r.legendary,
+        has: if r.flying { vec![KeywordAbility::Flying] } else { r.takes.clone() },
         counter: r.counter,
     }).collect();
     if r.multicolored {
@@ -294,7 +324,8 @@ fn fitting(r: &Sentence) -> Vec<Probe> {
     out.push(Probe {
         types: TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT),
         colors: allowed.fold(ColorSet::colorless(), |all, c| all | c),
-        flying: true,
+        legendary: true,
+        has: [KeywordAbility::Flying].into_iter().chain(r.takes.clone()).collect(),
         ..out[0].clone()
     });
     out
@@ -318,7 +349,8 @@ fn failing(r: &Sentence) -> Vec<Probe> {
         out.push(Probe { colors: ColorSet::colorless(), ..fit.clone() });
     }
     if r.artifact { out.push(Probe { types: TypeLine::CREATURE.into(), ..fit.clone() }); }
-    if r.flying { out.push(Probe { flying: false, ..fit.clone() }); }
+    if r.flying { out.push(Probe { has: vec![], ..fit.clone() }); }
+    if r.legendary { out.push(Probe { legendary: false, ..fit.clone() }); }
     if r.color.is_some() {
         out.push(Probe { colors: ColorSet::colorless(), ..fit.clone() });
         out.push(Probe { colors: ColorSet::blue(), ..fit.clone() });
@@ -343,7 +375,8 @@ fn place(s: &mut GameState, player: PlayerId, probe: &Probe) -> ObjectId {
     c.subtypes = SubtypeSet::default();
     c.subtypes.0.insert(sym(probe.subtype));
     c.colors = probe.colors;
-    c.keywords = if probe.flying { vec![KeywordAbility::Flying] } else { Vec::new() };
+    c.supertypes = SupertypeSet(if probe.legendary { SupertypeSet::LEGENDARY } else { 0 });
+    c.keywords = probe.has.clone();
     let four = probe.types.is_creature().then_some(PtValue::Fixed(4));
     (c.power, c.toughness) = (four.clone(), four);
     if let Some(kind) = probe.counter {
@@ -366,12 +399,15 @@ fn token(s: &mut GameState, player: PlayerId, probe: &Probe) -> ObjectId {
             subtypes,
             power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(4)),
-            keywords: if probe.flying { vec![KeywordAbility::Flying] } else { Vec::new() },
+            keywords: probe.has.clone(),
             abilities: vec![],
         },
     }.execute(s);
     let id = battlefield(s).into_iter().find(|id| !before.contains(id)).expect("a token");
-    assert!(s.objects.get(id).unwrap().is_token);
+    let o = s.objects.get_mut(id).unwrap();
+    assert!(o.is_token);
+    // `TokenDefinition` has no supertypes.
+    if probe.legendary { o.characteristics.supertypes = SupertypeSet(SupertypeSet::LEGENDARY); }
     if let Some(kind) = probe.counter {
         Effect::AddCounters { target: id, kind, count: 1 }.execute(s);
     }
@@ -381,13 +417,13 @@ fn token(s: &mut GameState, player: PlayerId, probe: &Probe) -> ObjectId {
 #[test]
 fn the_list_is_whole() {
     let cards = sentences();
-    assert_eq!((LIST.lines().count(), cards.len()), (86, 81));
+    assert_eq!((LIST.lines().count(), cards.len()), (105, 96));
     let mut names: Vec<&str> = cards.iter().map(|c| c[0].card).collect();
     names.sort();
     names.dedup();
     assert_eq!(names.len(), cards.len(), "the rows of a card stand together");
     for r in cards.iter().flatten() {
-        assert!(r.pt != (0, 0) || !r.gives.is_empty(), "{}: {r:?} gives nothing", r.card);
+        assert!(r.pt != (0, 0) || !r.gives.is_empty() || !r.takes.is_empty(), "{}: {r:?} gives nothing", r.card);
     }
 }
 
@@ -559,7 +595,7 @@ fn faerie_noble_pumps_the_others_only() {
     let mut s = game(0);
     let noble = enter(&mut s, 0, "Faerie Noble");
     let faerie = Probe {
-        types: TypeLine::CREATURE.into(), subtype: "Faerie", colors: ColorSet::blue(), flying: false, counter: None,
+        types: TypeLine::CREATURE.into(), subtype: "Faerie", colors: ColorSet::blue(), legendary: false, has: vec![], counter: None,
     };
     let (mine, theirs) = (place(&mut s, 0, &faerie), place(&mut s, 1, &faerie));
     s.objects.get_mut(noble).unwrap().status.summoning_sick = false;
@@ -572,7 +608,7 @@ fn captivating_vampire_makes_what_it_takes_a_vampire() {
     let mut s = game(0);
     let lord = enter(&mut s, 0, "Captivating Vampire");
     let vampire = Probe {
-        types: TypeLine::CREATURE.into(), subtype: "Vampire", colors: ColorSet::black(), flying: false, counter: None,
+        types: TypeLine::CREATURE.into(), subtype: "Vampire", colors: ColorSet::black(), legendary: false, has: vec![], counter: None,
     };
     for _ in 0..4 { place(&mut s, 0, &vampire); }
     let bears = put(&mut s, 1, Zone::Battlefield, "Grizzly Bears");
@@ -590,14 +626,17 @@ fn captivating_vampire_makes_what_it_takes_a_vampire() {
 
 /// A creature of `subtype` with nothing else to say.
 fn plain(subtype: &'static str) -> Probe {
-    Probe { types: TypeLine::CREATURE.into(), subtype, colors: ColorSet::colorless(), flying: false, counter: None }
+    Probe { types: TypeLine::CREATURE.into(), subtype, colors: ColorSet::colorless(), legendary: false, has: vec![], counter: None }
 }
 
 /// `attackers` of player 0 attack player 1, who does not block, and combat
 /// goes on until somebody is asked something or it is over.
-fn attack(mut s: GameState, attackers: &[ObjectId]) -> GameState {
+fn attack(s: GameState, attackers: &[ObjectId]) -> GameState { attack_watching(s, attackers, |_| {}) }
+
+fn attack_watching(mut s: GameState, attackers: &[ObjectId], mut look: impl FnMut(&GameState)) -> GameState {
     let mut declared = false;
     for _ in 0..60 {
+        look(&s);
         if s.pending_choice.is_some() || s.turn.phase == Phase::PostCombatMain { return s; }
         let legal = legal_actions(&s, reg());
         s = if legal.iter().any(|a| matches!(a, Action::DeclareAttackers { .. })) && !declared {
@@ -688,4 +727,277 @@ fn multicolored_is_asked_of_the_colors_a_creature_has_now() {
     assert_eq!(look(&s, bear).1, ["Trample"]);
     paint(&mut s, ColorSet::red());
     assert!(look(&s, bear).1.is_empty());
+}
+
+/// Life, and cards in hand.
+fn life(s: &GameState, player: PlayerId) -> i32 { s.player(player).life }
+fn hand(s: &GameState, player: PlayerId) -> usize { s.objects.count_in_zone(Zone::Hand(player)) }
+fn tokens(s: &GameState) -> Vec<ObjectId> {
+    battlefield(s).into_iter().filter(|id| s.objects.get(*id).unwrap().is_token).collect()
+}
+
+/// Player 0, with mana for it, casts `name` from the hand (`half`: the words
+/// that tell this way to cast it from the card's others).
+fn cast(mut s: GameState, name: &str, half: &str) -> GameState {
+    let spell = put(&mut s, 0, Zone::Hand(0), name);
+    for color in [ManaColor::White, ManaColor::Blue, ManaColor::Black, ManaColor::Red, ManaColor::Green] {
+        for _ in 0..4 { s.player_mut(0).mana_pool.add(ManaUnit::plain(color, NULL_OBJECT_ID)); }
+    }
+    act(s, name, |a| {
+        let text = format!("{a:?}");
+        text.starts_with("Cast") && text.contains(&format!("object_id: {spell:?}")) && text.contains(half)
+    })
+}
+
+#[test]
+fn windbrisk_raptor_gives_lifelink_to_your_attackers_only() {
+    let mut s = game(0);
+    enter(&mut s, 0, "Windbrisk Raptor");
+    let (attacker, home) = (place(&mut s, 0, &plain("Bear")), place(&mut s, 0, &plain("Bear")));
+    let theirs = place(&mut s, 1, &plain("Bear"));
+    let gains = |s: &GameState, id| !look(s, id).1.is_empty();
+    assert!(!gains(&s, attacker), "it does not attack yet");
+    let mut in_combat = false;
+    let s = attack_watching(s, &[attacker], |s| if s.combat.as_ref().is_some_and(|c| c.attackers.iter().any(|a| a.object_id == attacker)) {
+        in_combat = true;
+        assert!(gains(s, attacker) && !gains(s, home) && !gains(s, theirs));
+    });
+    assert!(in_combat);
+    assert_eq!((life(&s, 0), life(&s, 1)), (24, 16));
+    assert!(!gains(&s, attacker), "combat is over");
+}
+
+#[test]
+fn terror_of_kruin_pass_gives_menace_on_its_back_only() {
+    let mut s = game(0);
+    let outlaw = enter(&mut s, 0, "Kruin Outlaw");
+    let (wolf, bear) = (place(&mut s, 0, &plain("Werewolf")), place(&mut s, 0, &plain("Bear")));
+    let theirs = place(&mut s, 1, &plain("Werewolf"));
+    let menace = |s: &GameState| [outlaw, wolf, bear, theirs].map(|id| look(s, id).1.contains(&"Menace".to_string()));
+    assert_eq!(menace(&s), [false; 4]);
+    Effect::Transform { target: outlaw }.execute(&mut s);
+    assert_eq!(look(&s, outlaw).0, Some((3, 3)));
+    assert_eq!(menace(&s), [true, true, false, false]);
+    let later = place(&mut s, 0, &plain("Werewolf"));
+    assert_eq!(look(&s, later).1, ["Menace"]);
+    let mut gone = s.clone();
+    Effect::ExilePermanent { target: outlaw }.execute(&mut gone);
+    assert!(look(&gone, wolf).1.is_empty());
+    Effect::Transform { target: outlaw }.execute(&mut s);
+    assert_eq!(menace(&s), [false; 4]);
+}
+
+#[test]
+fn odd_acorn_gang_draws_once_for_squirrels_that_hit_together() {
+    // Two in the regular damage step; a third with first strike hits before.
+    for (first_strike, cards) in [(false, 1), (true, 2)] {
+        let mut s = game(0);
+        enter(&mut s, 0, "The Odd Acorn Gang");
+        let mut team: Vec<ObjectId> = (0..2).map(|_| place(&mut s, 0, &plain("Squirrel"))).collect();
+        team.push(place(&mut s, 0, &plain("Bear")));
+        if first_strike {
+            team.push(place(&mut s, 0, &Probe { has: vec![KeywordAbility::FirstStrike], ..plain("Squirrel") }));
+        }
+        let before = hand(&s, 0);
+        let s = attack(s, &team);
+        assert_eq!(life(&s, 1), 20 - 4 * team.len() as i32);
+        assert_eq!(hand(&s, 0) - before, cards, "first strike: {first_strike}");
+    }
+}
+
+#[test]
+fn coronation_of_the_wilds_makes_a_legendary_noble_that_taps_for_any_color() {
+    let mut s = game(0);
+    let keeper = enter(&mut s, 0, "Keeper of the Crown");
+    let bear = place(&mut s, 0, &plain("Bear"));
+    let before = hand(&s, 0);
+    let mut s = resolve(cast(s, "Keeper of the Crown", &format!("{:?}", TargetChoice::Object(bear))));
+    assert_eq!(hand(&s, 0) - before, 1, "draw a card");
+    let c = s.compute_characteristics(bear).unwrap();
+    assert!(c.supertypes.0 & SupertypeSet::LEGENDARY != 0);
+    assert!(c.subtypes.contains(sym("Noble")) && c.subtypes.contains(sym("Bear")));
+    assert_eq!(look(&s, bear), (Some((5, 5)), vec!["Indestructible".to_string()]), "a legend for the Keeper");
+    // It lasts past the turn and the Keeper.
+    Effect::ExilePermanent { target: keeper }.execute(&mut s);
+    s.player_mut(0).mana_pool = Default::default();
+    let taps: Vec<Action> = legal_actions(&s, reg()).into_iter()
+        .filter(|a| matches!(a, Action::ActivateAbility { source, .. } if *source == bear)).collect();
+    let mut made: Vec<String> = taps.into_iter().map(|a| {
+        let after = step(s.clone(), a, reg()).0;
+        assert!(after.objects.get(bear).unwrap().status.tapped);
+        format!("{:?}", after.player(0).mana_pool)
+    }).collect();
+    made.sort();
+    made.dedup();
+    assert_eq!(made.len(), 5, "{made:?}");
+}
+
+#[test]
+fn phyrexian_ingester_takes_the_numbers_of_what_it_may_exile() {
+    for yes in [true, false] {
+        let mut s = game(0);
+        let wurm = put(&mut s, 1, Zone::Battlefield, "Craw Wurm");
+        Effect::AddCounters { target: wurm, kind: CounterKind::PlusOnePlusOne, count: 1 }.execute(&mut s);
+        let mut s = cast(s, "Phyrexian Ingester", "");
+        for _ in 0..20 {
+            if matches!(s.pending_choice.as_ref().map(|c| format!("{:?}", c.kind)), Some(k) if k.contains("YesNo")) { break; }
+            let at = format!("{:?}", TargetChoice::Object(wurm));
+            let aim = legal_actions(&s, reg()).into_iter().find(|a| !a.is_pass() && format!("{a:?}").contains(&at)
+                && !matches!(a, Action::ActivateAbility { .. }));
+            s = match aim { Some(a) => step(s, a, reg()).0, None => act(s, "a pass", |a| a.is_pass()) };
+        }
+        let mut s = resolve(answer(s, yes));
+        let ingester = battlefield(&s).into_iter()
+            .find(|id| s.objects.get(*id).unwrap().characteristics.name == sym("Phyrexian Ingester")).unwrap();
+        assert_eq!(battlefield(&s).contains(&wurm), !yes);
+        assert_eq!(look(&s, ingester).0, Some(if yes { (9, 7) } else { (3, 3) }), "the card, not its counter");
+        Effect::ExilePermanent { target: ingester }.execute(&mut s);
+        assert_eq!(s.objects.count_in_zone(Zone::Exile), 1 + yes as usize, "it does not come back");
+    }
+}
+
+#[test]
+fn esper_ramuh_counts_noncreature_nonland_cards() {
+    let mut s = game(0);
+    for card in ["Grizzly Bears", "Forest", "Giant Growth", "Lightning Bolt", "Sol Ring"] {
+        put(&mut s, 0, Zone::Graveyard(0), card);
+    }
+    put(&mut s, 1, Zone::Graveyard(1), "Giant Growth");
+    let target = place(&mut s, 1, &plain("Bear"));
+    let s = resolve(cast(s, "Summon: Esper Ramuh", ""));
+    let s = if s.pending_choice.is_some() {
+        resolve(act(s, "a target", |a| format!("{a:?}").contains(&format!("{:?}", TargetChoice::Object(target)))))
+    } else { s };
+    assert_eq!(s.objects.get(target).unwrap().damage_marked, 3);
+}
+
+#[test]
+fn raphael_asks_for_a_creature_card_in_your_graveyard() {
+    let devils = |mut s: GameState| {
+        let raphael = battlefield(&s)[0];
+        let def = reg().get(s.objects.get(raphael).unwrap().card_id).unwrap();
+        s.turn.step = Step::End;
+        (def.triggered_abilities[0].intervening_if.expect("an if"))(&s, raphael, 0, reg())
+    };
+    let start = || { let mut s = game(0); enter(&mut s, 0, "Raphael, Fiendish Savior"); s };
+    assert!(!devils(start()), "nothing happened");
+
+    let mut s = start();
+    Effect::Mill { player: 0, count: 1 }.execute(&mut s);
+    assert!(!devils(s.clone()), "a land");
+    put(&mut s, 0, Zone::Library(0), "Grizzly Bears");
+    let top = s.player_mut(0).library_top_to_bottom.pop().unwrap();
+    s.player_mut(0).library_top_to_bottom.insert(0, top);
+    Effect::Mill { player: 0, count: 1 }.execute(&mut s);
+    assert!(devils(s.clone()), "from the library");
+    let bears = s.objects.objects_in_zone(Zone::Graveyard(0))
+        .find(|o| o.characteristics.name == sym("Grizzly Bears")).unwrap().id;
+    Effect::ExileFromGraveyard { target: bears }.execute(&mut s);
+    assert!(devils(s), "it was put there this turn, wherever it is now");
+
+    let mut s = start();
+    let theirs = place(&mut s, 1, &plain("Bear"));
+    let token = token(&mut s, 0, &plain("Bear"));
+    for target in [theirs, token] { Effect::DestroyPermanent { target }.execute(&mut s); }
+    assert!(!devils(s.clone()), "another player's card, and a token");
+    let mine = put(&mut s, 0, Zone::Battlefield, "Grizzly Bears");
+    Effect::DestroyPermanent { target: mine }.execute(&mut s);
+    assert!(devils(s), "from the battlefield");
+}
+
+#[test]
+fn rundvelt_hordemaster_lets_you_cast_a_goblin_only() {
+    for (top, may) in [("Raging Goblin", true), ("Grizzly Bears", false), ("Forest", false)] {
+        let mut s = game(0);
+        enter(&mut s, 0, "Rundvelt Hordemaster");
+        let goblin = place(&mut s, 0, &plain("Goblin"));
+        let card = put(&mut s, 0, Zone::Library(0), top);
+        let library = &mut s.player_mut(0).library_top_to_bottom;
+        library.retain(|id| *id != card);
+        library.insert(0, card);
+        Effect::DestroyPermanent { target: goblin }.execute(&mut s);
+        let s = resolve(act(s, "a pass", |a| a.is_pass()));
+        let exiled: Vec<_> = s.objects.objects_in_zone(Zone::Exile).collect();
+        assert_eq!((exiled.len(), exiled[0].characteristics.name), (1, sym(top)));
+        assert_eq!(exiled[0].play_from_exile.is_some(), may, "{top}");
+    }
+}
+
+#[test]
+fn suki_the_rescuer_makes_one_ally_on_your_turn() {
+    for (turn_of, allies) in [(0, 1), (1, 0)] {
+        let mut s = game(turn_of);
+        enter(&mut s, 0, "Suki, Courageous Rescuer");
+        let gone: Vec<ObjectId> = (0..2).map(|_| place(&mut s, 0, &plain("Bear"))).collect();
+        let theirs = place(&mut s, 1, &plain("Bear"));
+        let after = |s: GameState| resolve(act(s, "a pass", |a| a.is_pass()));
+        Effect::ExilePermanent { target: theirs }.execute(&mut s);
+        s.priority.give_to(turn_of);
+        let mut before = s.clone();
+        Effect::ReturnToHand { target: gone[0] }.execute(&mut before);
+        let mut s = after(before);
+        assert_eq!(tokens(&s).len(), allies, "to any zone, on turn of {turn_of}");
+        if allies == 1 {
+            Effect::ExilePermanent { target: gone[1] }.execute(&mut s);
+            let s = after(s);
+            assert_eq!(tokens(&s).len(), 1, "once each turn");
+        }
+    }
+}
+
+#[test]
+fn thurid_copies_a_horse_and_the_copy_is_a_token() {
+    for (name, copies) in [("Pegasus Charger", 1), ("Grizzly Bears", 0)] {
+        let mut s = game(0);
+        enter(&mut s, 0, "Thurid, Mare of Destiny");
+        let s = resolve(cast(s, name, ""));
+        let named = |id: &ObjectId| s.objects.get(*id).unwrap().characteristics.name == sym(name);
+        assert_eq!(battlefield(&s).iter().filter(|id| named(id)).count(), 1 + copies, "{name}");
+        assert_eq!(tokens(&s).len(), copies);
+    }
+}
+
+#[test]
+fn stormscale_wurm_has_storm() {
+    let mut s = game(0);
+    place(&mut s, 0, &plain("Bear"));
+    let s = resolve(cast(s, "Grizzly Bears", ""));
+    let s = resolve(cast(s, "Stormscale Wurm", ""));
+    let wurms: Vec<_> = battlefield(&s).into_iter()
+        .filter(|id| s.objects.get(*id).unwrap().characteristics.name == sym("Stormscale Wurm")).collect();
+    assert_eq!((wurms.len(), tokens(&s).len()), (2, 1), "one spell was cast before it");
+    assert!(wurms.iter().all(|id| look(&s, *id).0 == Some((7, 7))), "each is the other's lord");
+}
+
+#[test]
+fn sorin_reaches_the_creatures_you_have_as_it_resolves() {
+    let mut s = game(0);
+    let bear = place(&mut s, 0, &plain("Bear"));
+    let theirs = place(&mut s, 1, &plain("Bear"));
+    let sorin = enter(&mut s, 0, "Sorin, Solemn Visitor");
+    let mut s = resolve(act(s, "+1", |a| matches!(a, Action::ActivateAbility { source, ability_index: 0, .. } if *source == sorin)));
+    let later = place(&mut s, 0, &plain("Bear"));
+    assert_eq!(look(&s, bear), (Some((5, 4)), vec!["Lifelink".to_string()]));
+    for id in [theirs, later] { assert_eq!(look(&s, id), (Some((4, 4)), vec![])); }
+}
+
+#[test]
+fn granted_exalted_and_prowess_work() {
+    let mut s = game(0);
+    enter(&mut s, 0, "Order of Sacred Dusk");
+    let vampire = place(&mut s, 0, &plain("Vampire"));
+    let mut s = attack(s, &[vampire]);
+    while s.pending_choice.is_some() {
+        // The order of the two triggers.
+        s = act(s, "an order", |_| true);
+        s = attack(s, &[]);
+    }
+    assert_eq!(life(&s, 1), 14, "4 power, and +1/+1 for each of two exalted");
+
+    let mut s = game(0);
+    enter(&mut s, 0, "Sokka, Tenacious Tactician");
+    let ally = place(&mut s, 0, &plain("Ally"));
+    let mut s = resolve(cast(s, "Sol Ring", ""));
+    while s.pending_choice.is_some() { s = resolve(act(s, "an order", |_| true)); }
+    assert_eq!(look(&s, ally).0, Some((5, 5)));
 }
