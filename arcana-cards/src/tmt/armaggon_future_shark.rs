@@ -5,7 +5,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -58,12 +58,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_destroy(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    trig.targets
+    let targets = trig.targets
         .targets
         .iter()
         .filter_map(|t| match t {
-            TargetChoice::Object(id) => Some(Effect::DestroyPermanent { target: *id }),
+            TargetChoice::Object(id) => Some(*id),
             _ => None,
         })
-        .collect()
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

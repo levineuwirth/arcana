@@ -9,7 +9,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -64,12 +64,11 @@ fn on_etb(
         &ObjectFilter::creature(),
         trig.controller,
     );
-    let mut effects = Vec::new();
-    for id in targets {
-        // Approximate: destroy all creatures not matching Dinosaur subtype.
-        // Cannot filter by subtype in ObjectFilter at call site, so destroy all and
-        // rely on the GAP comment.
-        effects.push(Effect::DestroyPermanent { target: id });
-    }
-    effects
+    // Approximate: destroy all creatures not matching Dinosaur subtype.
+    // Cannot filter by subtype in ObjectFilter at call site, so destroy all and
+    // rely on the GAP comment.
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

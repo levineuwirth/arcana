@@ -12,7 +12,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -66,8 +66,11 @@ fn destroy_other_creatures(
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
         trig.controller,
     );
-    ids.into_iter()
+    let targets = ids.into_iter()
         .filter(|id| *id != trig.source)
-        .map(|id| Effect::DestroyPermanent { target: id })
-        .collect()
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

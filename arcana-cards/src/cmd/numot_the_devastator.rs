@@ -11,7 +11,7 @@
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -70,22 +70,25 @@ fn pay_destroy_lands(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let destroys: Vec<Effect> = trig
+    let targets: Vec<_> = trig
         .targets
         .targets
         .iter()
         .filter_map(|t| match t {
-            TargetChoice::Object(id) => Some(Effect::DestroyPermanent { target: *id }),
+            TargetChoice::Object(id) => Some(*id),
             _ => None,
         })
         .collect();
-    if destroys.is_empty() {
+    if targets.is_empty() {
         return Vec::new();
     }
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}{R}").expect("valid cost")),
-        then: Box::new(Effect::Sequence(destroys)),
+        then: Box::new(Effect::ForEach {
+            targets,
+            effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+        }),
         else_effect: None,
     }]
 }

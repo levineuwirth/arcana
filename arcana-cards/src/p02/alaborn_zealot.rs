@@ -5,7 +5,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -51,9 +51,12 @@ fn blocks_trigger(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects = vec![Effect::DestroyPermanent { target: trig.source }];
+    let mut targets = vec![trig.source];
     if let Some(blocked) = trig.other_combatant() {
-        effects.push(Effect::DestroyPermanent { target: blocked });
+        targets.push(blocked);
     }
-    effects
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

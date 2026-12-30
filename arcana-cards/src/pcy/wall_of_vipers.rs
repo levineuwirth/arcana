@@ -10,7 +10,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -63,9 +63,12 @@ fn destroy_self_and_target(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects = vec![Effect::DestroyPermanent { target: ctx.source }];
+    let mut targets = vec![ctx.source];
     if let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() {
-        effects.push(Effect::DestroyPermanent { target: *id });
+        targets.push(*id);
     }
-    effects
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

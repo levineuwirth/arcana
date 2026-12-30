@@ -16,7 +16,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -144,14 +144,17 @@ fn minus_seven_destroy(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects = Vec::new();
-    for target in &ctx.targets.targets {
-        if let TargetChoice::Object(id) = target {
-            effects.push(Effect::DestroyPermanent { target: *id });
-        }
-    }
+    let targets = ctx.targets.targets.iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
     // GAP: "put up to two creature cards from graveyards onto the battlefield"
     // is a non-targeted resolution-time selection across all graveyards, not
     // expressible from the demonstrated surface.
-    effects
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

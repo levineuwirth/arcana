@@ -11,7 +11,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
@@ -51,12 +51,11 @@ fn resolve(
             .controlled_by(ControllerConstraint::Opponent),
         entry.controller,
     );
-    let effects: Vec<Effect> = ids
-        .into_iter()
-        .map(|id| Effect::DestroyPermanent { target: id })
-        .collect();
     // GAP: 'artifacts put into graveyards from the battlefield this
     // turn' tally; exile-top-X-with-conditional-creature-play +
     // delayed return-to-hand at next end step.
-    effects
+    vec![Effect::ForEach {
+        targets: ids,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }
