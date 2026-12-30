@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Zuberi, Golden Feather — `{4}{W}` 3/3 Legendary Creature — Griffin.
 //! Flying.
-//! Other Griffin creatures get +1/+1. (Static anthem — GAP'd: a pure
-//! continuous P/T-boost static is not expressible via the demonstrated
-//! triggered/activated effect surface.)
+//! Other Griffin creatures get +1/+1. Every player's.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,7 +31,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other Griffin creatures get +1/+1" is a continuous
-    // anthem with no triggered/activated decomposition.
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Griffin creatures get +1/+1."
+    let other_griffins = ObjectFilter::creature()
+        .with_subtype_sym(griffin)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            other_griffins,
+            1,
+            1,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

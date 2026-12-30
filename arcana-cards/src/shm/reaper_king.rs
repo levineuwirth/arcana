@@ -5,14 +5,14 @@
 //! Whenever another Scarecrow you control enters, destroy target permanent.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -42,10 +42,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     let scarecrow_filter =
         script::subtype_filter(reg, "Scarecrow").controlled_by(ControllerConstraint::You);
-    // GAP static: "Other Scarecrow creatures you control get +1/+1" — a
-    // continuous anthem, not a triggered/activated ability.
+    // "Other Scarecrow creatures you control get +1/+1."
+    let other_scarecrows = ObjectFilter::creature()
+        .with_subtype_sym(scarecrow)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_scarecrows,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
@@ -71,7 +81,11 @@ fn destroy_target_permanent(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
+    let Some(target) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    let TargetChoice::Object(id) = target else {
+        return Vec::new();
+    };
     vec![Effect::DestroyPermanent { target: *id }]
 }

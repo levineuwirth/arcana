@@ -3,26 +3,25 @@
 //! Waker of Waves — `{5}{U}{U}` 7/7 Whale (U).
 //!
 //! Oracle:
-//! * Creatures your opponents control get -1/-0. (static anthem-debuff —
-//!   GAP).
+//! * Creatures your opponents control get -1/-0.
 //! * {1}{U}, Discard this card: Look at the top two cards of your
 //!   library. Put one of them into your hand and the other into your
 //!   graveyard.
 //!
-//! The opponents'-creatures debuff is a pure continuous static, not
-//! expressible on this card class — GAP. The hand-activated dig is
-//! wired: a mana + discard-self cost activated from the hand, looking at
+//! The dig is activated from the hand: a mana + discard-self cost, looking at
 //! the top two cards (take one to hand, the other to graveyard) via
 //! `DigTopN` with `DigRest::Graveyard`.
 
 use arcana_core::effects::{DigRest, Effect};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,9 +42,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Creatures your opponents control get -1/-0." (anthem-debuff).
+    // "Creatures your opponents control get -1/-0."
+    let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                theirs,
+                -1,
+                0,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{U}, Discard this card: Look at the top two cards of \
                        your library. Put one of them into your hand and the \
@@ -67,11 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn dig_two(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn dig_two(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::DigTopN {
         player: ctx.controller,
         count: 2,

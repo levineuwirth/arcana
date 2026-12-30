@@ -1,3 +1,4 @@
+Aggressive Mammoth	Other creatures you control have trample.
 Alela, Artful Provocateur	Other creatures you control with flying get +1/+0.
 Angel of Jubilation	Other nonblack creatures you control get +1/+1.
 Arahbo, the First Fang	Other Cats you control get +1/+1.	Cat
@@ -5,8 +6,10 @@ Ascendant Evincar	Nonblack creatures get -1/-1.
 Ascendant Evincar	Other black creatures get +1/+1.
 Azorius Skyguard	Creatures your opponents control get -1/-0.
 Battleground Geist	Other Spirit creatures you control get +1/+0.	Spirit
+Blade Splicer	Golems you control have first strike.	Golem
 Boartusk Liege	Other green creatures you control get +1/+1.
 Boartusk Liege	Other red creatures you control get +1/+1.
+Boldwyr Aggressor	Other Giants you control have double strike.	Giant
 Canopy Tactician	Other Elves you control get +1/+1.	Elf
 Captain of the Watch	Other Soldier creatures you control get +1/+1 and have vigilance.	Soldier
 Captivating Vampire	Other Vampire creatures you control get +1/+1.	Vampire
@@ -14,17 +17,20 @@ Chrome Dome	Other artifact creatures you control get +1/+0.
 Corsair Captain	Other Pirates you control get +1/+1.	Pirate
 Creakwood Liege	Other black creatures you control get +1/+1.
 Creakwood Liege	Other green creatures you control get +1/+1.
+Cyberdrive Awakener	Other artifact creatures you control have flying.
 Deathbringer Liege	Other black creatures you control get +1/+1.
 Deathbringer Liege	Other white creatures you control get +1/+1.
 Deep Forest Hermit	Squirrels you control get +1/+1.	Squirrel
 Deepchannel Duelist	Other Merfolk you control get +1/+1.	Merfolk
 Drogskol Captain	Other Spirit creatures you control get +1/+1 and have hexproof.	Spirit
+Dropkick Bomber	Other Goblins you control get +1/+1.	Goblin
 Duskshell Crawler	Each creature you control with a +1/+1 counter on it has trample.
 Dwynen, Gilt-Leaf Daen	Other Elf creatures you control get +1/+1.	Elf
 Elesh Norn, Grand Cenobite	Creatures your opponents control get -2/-2.
 Elesh Norn, Grand Cenobite	Other creatures you control get +2/+2.
 Exava, Rakdos Blood Witch	Each other creature you control with a +1/+1 counter on it has haste.
 Faerie Noble	Other Faerie creatures you control get +0/+1.	Faerie
+Felhide Petrifier	Other Minotaur creatures you control have deathtouch.	Minotaur
 Gallows Warden	Other Spirit creatures you control get +0/+1.	Spirit
 General Kudro of Drannith	Other Humans you control get +1/+1.	Human
 Goblin Chieftain	Other Goblin creatures you control get +1/+1 and have haste.	Goblin
@@ -33,13 +39,48 @@ Hagra Constrictor	Each creature you control with a +1/+1 counter on it has menac
 Hobgoblin Bandit Lord	Other Goblins you control get +1/+1.	Goblin
 Ichorplate Golem	Creatures you control with oil counters on them get +1/+1.
 Imperious Perfect	Other Elves you control get +1/+1.	Elf
+Inquisitor Greyfax	Other creatures you control get +1/+0 and have vigilance.
+Judith, the Scourge Diva	Other creatures you control get +1/+0.
+Karrthus, Tyrant of Jund	Other Dragon creatures you control have haste.	Dragon
+Khenra Charioteer	Other creatures you control have trample.
 King Darien XLVIII	Other creatures you control get +1/+1.
 Knight Exemplar	Other Knight creatures you control get +1/+1 and have indestructible.	Knight
+Kragma Warcaller	Minotaur creatures you control have haste.	Minotaur
+Leaf-Crowned Visionary	Other Elves you control get +1/+1.	Elf
 Lord of the Accursed	Other Zombies you control get +1/+1.	Zombie
+Maja, Bretagard Protector	Other creatures you control get +1/+1.
 Master Splicer	Golems you control get +1/+1.	Golem
 Master Trinketeer	Servos and Thopters you control get +1/+1.	Servo|Thopter
+Maze Behemoth	Multicolored creatures you control have trample.
+Maze Sentinel	Multicolored creatures you control have vigilance.
 Mer-Ek Nightblade	Each creature you control with a +1/+1 counter on it has deathtouch.
 Merfolk Sovereign	Other Merfolk creatures you control get +1/+1.	Merfolk
+Naru Meha, Master Wizard	Other Wizards you control get +1/+1.	Wizard
+Nightpack Ambusher	Other Wolves and Werewolves you control get +1/+1.	Wolf|Werewolf
 Oathsworn Giant	Other creatures you control get +0/+2 and have vigilance.
+Ogre Slumlord	Rats you control have deathtouch.	Rat
 One-Eyed Scarecrow	Creatures with flying your opponents control get -1/-0.
 Pheres-Band Warchief	Other Centaur creatures you control get +1/+1 and have vigilance and trample.	Centaur
+Private Eye	Other Detectives you control get +1/+1.	Detective
+Rageblood Shaman	Other Minotaur creatures you control get +1/+1 and have trample.	Minotaur
+Reaper King	Other Scarecrow creatures you control get +1/+1.	Scarecrow
+Regisaur Alpha	Other Dinosaurs you control have haste.	Dinosaur
+Rhox Pikemaster	Other Soldier creatures you control have first strike.	Soldier
+Rohgahh, Kher Keep Overlord	Other Kobolds you control get +2/+2.	Kobold
+Sensor Splicer	Golem creatures you control have vigilance.	Golem
+Seshiro the Anointed	Other Snake creatures you control get +2/+2.	Snake
+Shadowfax, Lord of Horses	Horses you control have haste.	Horse
+Somberwald Beastmaster	Creature tokens you control have deathtouch.
+Soraya the Falconer	Bird creatures get +1/+1.	Bird
+Spider-Ham, Peter Porker	Other Spiders, Boars, Bats, Bears, Birds, Cats, Dogs, Frogs, Jackals, Lizards, Mice, Otters, Rabbits, Raccoons, Rats, Squirrels, Turtles, and Wolves you control get +1/+1.	Spider|Boar|Bat|Bear|Bird|Cat|Dog|Frog|Jackal|Lizard|Mouse|Otter|Rabbit|Raccoon|Rat|Squirrel|Turtle|Wolf
+Sprite Noble	Other creatures you control with flying get +0/+1.
+Stromkirk Captain	Other Vampire creatures you control get +1/+1 and have first strike.	Vampire
+Suki, Kyoshi Captain	Other Warriors you control get +1/+1.	Warrior
+Tegwyll, Duke of Splendor	Other Faeries you control get +1/+1.	Faerie
+Thraben Watcher	Other nontoken creatures you control get +1/+1 and have vigilance.
+Thundering Spineback	Other Dinosaurs you control get +1/+1.	Dinosaur
+Vizier of the Scorpion	Zombie tokens you control have deathtouch.	Zombie
+Vodalian Hexcatcher	Other Merfolk you control get +1/+1.	Merfolk
+Waker of Waves	Creatures your opponents control get -1/-0.
+White Lotus Reinforcements	Other Allies you control get +1/+1.	Ally
+Zuberi, Golden Feather	Other Griffin creatures get +1/+1.	Griffin

@@ -25,6 +25,7 @@
 use std::sync::OnceLock;
 
 use arcana_core::actions::{Action, ChoiceResponse};
+use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -102,6 +103,9 @@ fn color(i: u8) -> ColorSet {
 fn keyword(word: &str) -> KeywordAbility {
     match word {
         "deathtouch" => KeywordAbility::Deathtouch,
+        "double-strike" => KeywordAbility::DoubleStrike,
+        "first-strike" => KeywordAbility::FirstStrike,
+        "flying" => KeywordAbility::Flying,
         "haste" => KeywordAbility::Haste,
         "hexproof" => KeywordAbility::Hexproof,
         "indestructible" => KeywordAbility::Indestructible,
@@ -123,6 +127,8 @@ struct Sentence {
     creature: bool,
     artifact: bool,
     flying: bool,
+    multicolored: bool,
+    token: Option<bool>,
     color: Option<ColorSet>,
     not_color: Option<ColorSet>,
     counter: Option<CounterKind>,
@@ -139,7 +145,7 @@ fn read(row: &'static str) -> Sentence {
     let types: Vec<&str> = cells.next().map(|t| t.split('|').collect()).unwrap_or_default();
     let mut r = Sentence {
         card, types, other: false, whose: Whose::Anyones, creature: false, artifact: false,
-        flying: false, color: None, not_color: None, counter: None, pt: (0, 0), gives: Vec::new(),
+        flying: false, multicolored: false, token: None, color: None, not_color: None, counter: None, pt: (0, 0), gives: Vec::new(),
     };
     let text = text.strip_suffix('.').unwrap_or_else(|| panic!("{card}: a sentence"));
     let (group, gives) = [" get ", " gets ", " has ", " have "].iter()
@@ -156,6 +162,9 @@ fn read(row: &'static str) -> Sentence {
     if said("with a +1/+1 counter on it") { r.counter = Some(CounterKind::PlusOnePlusOne); }
     if said("with oil counters on them") { r.counter = Some(CounterKind::Named(sym("oil"))); }
     r.flying = said("with flying");
+    r.multicolored = said("multicolored");
+    if said("nontoken") { r.token = Some(false); }
+    if said("tokens") { r.token = Some(true); }
     r.artifact = said("artifact");
     r.creature = said("creatures") || said("creature");
     r.other = said("other");
@@ -165,11 +174,14 @@ fn read(row: &'static str) -> Sentence {
     }
     let named = |word: &str| r.types.iter().any(|t| {
         let t = t.to_lowercase();
-        word == t || word == t.clone() + "s" || t.strip_suffix('f').is_some_and(|stem| word == stem.to_string() + "ves")
+        word == t || word == t.clone() + "s" || (word == "mice" && t == "mouse")
+            || t.strip_suffix('y').is_some_and(|stem| word == stem.to_string() + "ies")
+            || t.strip_suffix('f').is_some_and(|stem| word == stem.to_string() + "ves")
     });
     for word in group.split([' ', ',']).filter(|w| !w.is_empty()) {
         assert!(matches!(word, "each" | "and") || named(word), "{card}: what is {word:?} in {text:?}");
     }
+    let gives = gives.replace(" strike", "-strike");
     for word in gives.split([' ', ',']).filter(|w| !w.is_empty()) {
         match word.split_once('/') {
             Some((p, t)) => r.pt = (p.parse().expect("power"), t.parse().expect("toughness")),
@@ -206,6 +218,8 @@ fn reaches(r: &Sentence, s: &GameState, id: ObjectId, source: ObjectId) -> bool 
         && (!r.creature || c.types.is_creature())
         && (!r.artifact || c.types.0 & TypeLine::ARTIFACT != 0)
         && (!r.flying || c.keywords.contains(&KeywordAbility::Flying))
+        && (!r.multicolored || c.colors.0.count_ones() > 1)
+        && r.token.is_none_or(|token| o.is_token == token)
         && r.color.is_none_or(|x| c.colors.0 & x.0 == x.0)
         && r.not_color.is_none_or(|x| c.colors.0 & x.0 == 0)
         && r.counter.is_none_or(|k| o.count_counters(k) > 0)
@@ -272,6 +286,10 @@ fn fitting(r: &Sentence) -> Vec<Probe> {
         flying: r.flying,
         counter: r.counter,
     }).collect();
+    if r.multicolored {
+        let pairs = (0..5).flat_map(|i| (0..i).map(move |j| color(i) | color(j)));
+        out = pairs.map(|colors| Probe { colors, ..out[0].clone() }).collect();
+    }
     let allowed = (0..5).map(color).filter(|c| r.not_color.is_none_or(|no| no.0 & c.0 == 0));
     out.push(Probe {
         types: TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT),
@@ -282,12 +300,23 @@ fn fitting(r: &Sentence) -> Vec<Probe> {
     out
 }
 
-/// Ones that fail the sentence by a single word, whoever controls them, and
-/// the same permanent when it is no creature.
+/// Ones that fail the sentence by a single word, whoever controls them (for
+/// a creature type, each other one in the list), and the same permanent when
+/// it is no creature.
 fn failing(r: &Sentence) -> Vec<Probe> {
     let fit = fitting(r).remove(0);
     let mut out = Vec::new();
-    if !r.types.is_empty() { out.push(Probe { subtype: "Bear", ..fit.clone() }); }
+    if !r.types.is_empty() {
+        let named = LIST.lines().filter_map(|row| row.split('\t').nth(2)).flat_map(|types| types.split('|'));
+        let mut others: Vec<&'static str> = named.chain(["Ape"]).filter(|t| !r.types.contains(t)).collect();
+        others.sort();
+        others.dedup();
+        out.extend(others.into_iter().map(|subtype| Probe { subtype, ..fit.clone() }));
+    }
+    if r.multicolored {
+        out.extend((0..5).map(|i| Probe { colors: color(i), ..fit.clone() }));
+        out.push(Probe { colors: ColorSet::colorless(), ..fit.clone() });
+    }
     if r.artifact { out.push(Probe { types: TypeLine::CREATURE.into(), ..fit.clone() }); }
     if r.flying { out.push(Probe { flying: false, ..fit.clone() }); }
     if r.color.is_some() {
@@ -352,7 +381,7 @@ fn token(s: &mut GameState, player: PlayerId, probe: &Probe) -> ObjectId {
 #[test]
 fn the_list_is_whole() {
     let cards = sentences();
-    assert_eq!((LIST.lines().count(), cards.len()), (45, 40));
+    assert_eq!((LIST.lines().count(), cards.len()), (86, 81));
     let mut names: Vec<&str> = cards.iter().map(|c| c[0].card).collect();
     names.sort();
     names.dedup();
@@ -391,6 +420,12 @@ fn a_group_gets_what_the_sentence_says_while_the_card_is_there() {
 
             let source = enter(&mut s, me, name);
             check(&s, &[source], "with the card there");
+            for r in &card {
+                for player in 0..2 {
+                    for probe in fitting(r).iter().chain(&failing(r)) { token(&mut s, player, probe); }
+                }
+            }
+            check(&s, &[source], "with tokens that came later");
             // The board says something of each sentence: it reaches somebody
             // else, and not everybody.
             for r in &card {
@@ -398,13 +433,6 @@ fn a_group_gets_what_the_sentence_says_while_the_card_is_there() {
                 let (yes, no): (Vec<_>, Vec<_>) = others.partition(|id| reaches(r, &s, *id, source));
                 assert!(!yes.is_empty() && !no.is_empty(), "{name}: the board tests nothing");
             }
-
-            for r in &card {
-                for player in 0..2 {
-                    for probe in fitting(r) { token(&mut s, player, &probe); }
-                }
-            }
-            check(&s, &[source], "with tokens that came later");
 
             let second = enter(&mut s, me, name);
             check(&s, &[source, second], "with a second copy");
@@ -558,4 +586,106 @@ fn captivating_vampire_makes_what_it_takes_a_vampire() {
     assert_eq!(s.objects.get(bears).unwrap().controller, 0);
     assert!(s.has_subtype_now(bears, sym("Vampire")));
     assert_eq!(look(&s, bears).0, Some((2, 2)));
+}
+
+/// A creature of `subtype` with nothing else to say.
+fn plain(subtype: &'static str) -> Probe {
+    Probe { types: TypeLine::CREATURE.into(), subtype, colors: ColorSet::colorless(), flying: false, counter: None }
+}
+
+/// `attackers` of player 0 attack player 1, who does not block, and combat
+/// goes on until somebody is asked something or it is over.
+fn attack(mut s: GameState, attackers: &[ObjectId]) -> GameState {
+    let mut declared = false;
+    for _ in 0..60 {
+        if s.pending_choice.is_some() || s.turn.phase == Phase::PostCombatMain { return s; }
+        let legal = legal_actions(&s, reg());
+        s = if legal.iter().any(|a| matches!(a, Action::DeclareAttackers { .. })) && !declared {
+            declared = true;
+            let attackers = attackers.iter().map(|&attacker| AttackerDeclaration {
+                attacker, defending: DefendingEntity::Player(1),
+            }).collect();
+            step(s, Action::DeclareAttackers { attackers }, reg()).0
+        } else if legal.iter().any(|a| matches!(a, Action::DeclareBlockers { .. })) {
+            step(s, Action::DeclareBlockers { blockers: vec![] }, reg()).0
+        } else {
+            act(s, "a pass", |a| a.is_pass())
+        };
+    }
+    panic!("combat never ended");
+}
+
+#[test]
+fn seshiro_draws_if_its_controller_likes() {
+    for yes in [true, false] {
+        let mut s = game(0);
+        enter(&mut s, 0, "Seshiro the Anointed");
+        let snake = place(&mut s, 0, &plain("Snake"));
+        let hand = |s: &GameState| s.objects.objects_in_zone(Zone::Hand(0)).count();
+        let s = attack(s, &[snake]);
+        assert!(s.pending_choice.is_some(), "asked");
+        let before = hand(&s);
+        let s = resolve(answer(s, yes));
+        assert_eq!(hand(&s) - before, yes as usize);
+    }
+}
+
+#[test]
+fn ogre_slumlord_makes_a_rat_if_its_controller_likes() {
+    for yes in [true, false] {
+        let mut s = game(0);
+        enter(&mut s, 0, "Ogre Slumlord");
+        let bears = place(&mut s, 1, &plain("Bear"));
+        Effect::DestroyPermanent { target: bears }.execute(&mut s);
+        let s = resolve(act(s, "a pass", |a| a.is_pass()));
+        let s = resolve(answer(s, yes));
+        let rats: Vec<_> = battlefield(&s).into_iter()
+            .filter(|id| s.objects.get(*id).unwrap().is_token).map(|id| look(&s, id)).collect();
+        assert_eq!(rats, if yes { vec![(Some((1, 1)), vec!["Deathtouch".to_string()])] } else { vec![] });
+    }
+}
+
+#[test]
+fn dropkick_bomber_costs_the_goblin_as_it_deals_damage() {
+    let mut s = game(0);
+    let bomber = enter(&mut s, 0, "Dropkick Bomber");
+    let (goblin, other) = (place(&mut s, 0, &plain("Goblin")), place(&mut s, 0, &plain("Goblin")));
+    s.player_mut(0).mana_pool.add(ManaUnit::plain(ManaColor::Red, NULL_OBJECT_ID));
+    let s = activate(s, bomber, &[TargetChoice::Object(goblin)]);
+    assert_eq!(look(&s, goblin), (Some((5, 5)), vec!["Flying".to_string()]));
+    let s = attack(s, &[goblin, other]);
+    assert_eq!(s.player(1).life, 10);
+    let left = battlefield(&s);
+    assert_eq!((s.turn.phase, left.contains(&goblin), left.contains(&other)), (Phase::PostCombatMain, false, true),
+        "gone before the end step");
+}
+
+#[test]
+fn shadowfax_compares_with_the_power_it_has() {
+    // A 6/6 may come with it only once Shadowfax has more than 4 power.
+    for (more, offered) in [(0, false), (2, false), (3, true)] {
+        let mut s = game(0);
+        let horse = enter(&mut s, 0, "Shadowfax, Lord of Horses");
+        let big = put(&mut s, 0, Zone::Hand(0), "Craw Wurm");
+        Effect::Pump { target: horse, power: more, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![] }
+            .execute(&mut s);
+        let s = attack(s, &[horse]);
+        let there = s.pending_choice.is_some()
+            && legal_actions(&s, reg()).iter().any(|a| format!("{a:?}").contains(&format!("{big:?}")));
+        assert_eq!(there, offered, "Shadowfax with {} power", 4 + more);
+    }
+}
+
+#[test]
+fn multicolored_is_asked_of_the_colors_a_creature_has_now() {
+    let mut s = game(0);
+    enter(&mut s, 0, "Maze Behemoth");
+    let bear = place(&mut s, 0, &plain("Bear"));
+    let paint = |s: &mut GameState, colors| Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_color(bear, bear, colors, Duration::EndOfTurn),
+    }.execute(s);
+    paint(&mut s, ColorSet::red() | ColorSet::green());
+    assert_eq!(look(&s, bear).1, ["Trample"]);
+    paint(&mut s, ColorSet::red());
+    assert!(look(&s, bear).1.is_empty());
 }

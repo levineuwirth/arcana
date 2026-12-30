@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: MIT
 //! Suki, Kyoshi Captain — `{2}{W}` 3/3 Legendary Human Warrior Ally.
 //!
-//! Other Warriors you control get +1/+1.  (static anthem — GAP)
+//! Other Warriors you control get +1/+1.
 //! `{3}{W}: Attacking Warriors you control gain double strike until end
 //! of turn.`
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
-use arcana_core::layers::Duration;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,13 +41,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Other Warriors you control get +1/+1" is a pure static
-    // continuous anthem — not a triggered or activated ability.
+    // "Other Warriors you control get +1/+1."
+    let other_warriors = ObjectFilter::permanent()
+        .with_subtype_sym(warrior)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_warriors,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{3}{W}: Attacking Warriors you control gain double strike until end of turn."
-                    .into(),
+                text:
+                    "{3}{W}: Attacking Warriors you control gain double strike until end of turn."
+                        .into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{W}").expect("valid cost"),
                     ..ActivationCost::default()

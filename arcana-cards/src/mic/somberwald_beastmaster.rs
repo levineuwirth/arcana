@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Somberwald Beastmaster — `{6}{G}` 1/1 Human Ranger.
 //! ETB: create a 2/2 Wolf, a 3/3 Beast, and a 4/4 Beast token.
-//! Static: creature tokens you control have deathtouch (GAP — static).
+//! Creature tokens you control have deathtouch.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -37,10 +39,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Creature tokens you control have deathtouch."
+    let creature_tokens = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .tokens_only();
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: static "creature tokens you control have deathtouch" is a
-            // continuous static buff, not a triggered/activated ability.
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                creature_tokens,
+                KeywordAbility::Deathtouch,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -53,11 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_make_tokens(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
+fn etb_make_tokens(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let wolf = reg.interner().lookup("Wolf").unwrap_or_default();
     let beast = reg.interner().lookup("Beast").unwrap_or_default();
     let mut wolf_subtypes = SubtypeSet::default();

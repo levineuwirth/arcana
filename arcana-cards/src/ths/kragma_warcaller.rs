@@ -2,22 +2,17 @@
 // SPDX-License-Identifier: MIT
 //! Kragma Warcaller — `{3}{B}{R}` 2/3 Minotaur Warrior.
 //!
-//! * Minotaur creatures you control have haste. (GAP — static anthem-keyword)
+//! * Minotaur creatures you control have haste.
 //! * Whenever a Minotaur you control attacks, it gets +2/+0 until end of turn.
-//!
-//! The "Minotaur creatures you control have haste" static (a filtered keyword-
-//! granting continuous ability) is GAP'd. The attack trigger is wired with a
-//! Minotaur-you-control filter; the attacking creature is read via
-//! `trig.attacking_creature()`.
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -43,14 +38,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Minotaur creatures you control have haste." — filtered keyword-
-    //       granting static continuous ability; not expressible here.
+    let minotaur_attacks =
+        script::subtype_filter(reg, "Minotaur").controlled_by(ControllerConstraint::You);
 
-    let minotaur_attacks = script::subtype_filter(reg, "Minotaur")
+    // "Minotaur creatures you control have haste."
+    let minotaurs = ObjectFilter::creature()
+        .with_subtype_sym(minotaur)
         .controlled_by(ControllerConstraint::You);
-
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                minotaurs,
+                KeywordAbility::Haste,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::CreatureAttacks {
@@ -70,7 +72,9 @@ fn pump_attacking_minotaur(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(id) = trig.attacking_creature() else { return Vec::new(); };
+    let Some(id) = trig.attacking_creature() else {
+        return Vec::new();
+    };
     vec![Effect::Pump {
         target: id,
         power: 2,

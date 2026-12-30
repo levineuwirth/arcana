@@ -3,19 +3,19 @@
 //! Seshiro the Anointed — `{4}{G}{G}` 3/4 Legendary Creature — Snake Monk.
 //!
 //! Oracle:
-//! * "Other Snake creatures you control get +2/+2." — a static anthem; not
-//!   expressible here (GAP).
+//! * "Other Snake creatures you control get +2/+2."
 //! * "Whenever a Snake you control deals combat damage to a player, you may
 //!   draw a card." — a combat-damage trigger filtered to a Snake you control
 //!   dealing damage to a player.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,23 +45,33 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let snake_you_control =
         script::subtype_filter(reg, "Snake").controlled_by(ControllerConstraint::You);
 
-    // GAP: static "Other Snake creatures you control get +2/+2" — anthem, not
-    // expressible here.
-
+    // "Other Snake creatures you control get +2/+2."
+    let other_snakes = ObjectFilter::creature()
+        .with_subtype_sym(snake)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: snake_you_control,
-                target_filter: TargetFilter::Player,
-                combat_only: true,
-            },
-            intervening_if: None,
-            effect: snake_combat_draw,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_snakes,
+                2,
+                2,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::DamageDealt {
+                    source_filter: snake_you_control,
+                    target_filter: TargetFilter::Player,
+                    combat_only: true,
+                },
+                intervening_if: None,
+                effect: snake_combat_draw,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
@@ -70,8 +80,12 @@ fn snake_combat_draw(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::DrawCards {
+    vec![Effect::May {
         player: trig.controller,
-        count: 1,
+        then: Box::new(Effect::DrawCards {
+            player: trig.controller,
+            count: 1,
+        }),
+        otherwise: None,
     }]
 }

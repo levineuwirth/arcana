@@ -4,9 +4,11 @@
 //! "Other creatures you control have trample."
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -25,8 +27,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Trample],
         ..Default::default()
     };
-    // GAP: "Other creatures you control have trample." — a static continuous
-    // keyword-granting anthem, not a triggered/activated ability and not
-    // expressible on a MultiAbilityCreature.
-    reg.register(CardDefinition::new(name, chars))
+    // "Other creatures you control have trample."
+    let others = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            others,
+            KeywordAbility::Trample,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

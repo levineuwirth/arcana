@@ -1,14 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Rohgahh, Kher Keep Overlord — `{3}{B}{R}` 4/4 Legendary Kobold Warrior (B/R).
-//! Anthem static "Other Kobolds you control get +2/+2" is GAP'd.
+//! Other Kobolds you control get +2/+2.
 //! Whenever you cast a Kobold spell, you may pay {2} → create a 4/4 red Dragon w/ flying.
 //! Whenever you cast a Dragon spell, create a 0/1 red Kobold "Kobolds of Kher Keep".
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -28,8 +29,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(kobold);
     subtypes.0.insert(warrior);
 
-    // GAP: static anthem "Other Kobolds you control get +2/+2."
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{B}{R}").expect("valid cost")),
@@ -45,8 +44,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let kobold_spell = ObjectFilter::new().with_subtype_sym(kobold);
     let dragon_spell = ObjectFilter::new().with_subtype_sym(dragon);
 
+    // "Other Kobolds you control get +2/+2."
+    let other_kobolds = ObjectFilter::permanent()
+        .with_subtype_sym(kobold)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_kobolds,
+                2,
+                2,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -74,11 +85,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn maybe_make_dragon(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
+fn maybe_make_dragon(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let dragon = reg.interner().lookup("Dragon").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dragon);
@@ -95,17 +102,19 @@ fn maybe_make_dragon(
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}").expect("valid cost")),
-        then: Box::new(Effect::CreateToken { controller: trig.controller, token }),
+        then: Box::new(Effect::CreateToken {
+            controller: trig.controller,
+            token,
+        }),
         else_effect: None,
     }]
 }
 
-fn make_kobold(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let kk = reg.interner().lookup("Kobolds of Kher Keep").unwrap_or_default();
+fn make_kobold(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let kk = reg
+        .interner()
+        .lookup("Kobolds of Kher Keep")
+        .unwrap_or_default();
     let kobold = reg.interner().lookup("Kobold").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(kobold);
@@ -119,5 +128,8 @@ fn make_kobold(
         keywords: vec![],
         abilities: vec![],
     };
-    vec![Effect::CreateToken { controller: trig.controller, token }]
+    vec![Effect::CreateToken {
+        controller: trig.controller,
+        token,
+    }]
 }

@@ -2,25 +2,23 @@
 // SPDX-License-Identifier: MIT
 //! Dropkick Bomber — `{2}{R}` 2/3 Creature — Goblin Warrior.
 //!
-//! * Other Goblins you control get +1/+1 — a static continuous anthem; GAP'd
-//!   (no Effect form for a static lord on a MultiAbilityCreature).
+//! * Other Goblins you control get +1/+1.
 //! * {R}: Until end of turn, another target Goblin you control gains flying and
 //!   "When this creature deals combat damage, sacrifice it." — the flying grant
 //!   and the granted combat-damage triggered ability are both wired.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -48,10 +46,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Other Goblins you control get +1/+1" is a static continuous anthem,
-    // not a triggered/activated ability — no Effect form here.
+    // "Other Goblins you control get +1/+1."
+    let other_goblins = ObjectFilter::permanent()
+        .with_subtype_sym(goblin)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_goblins,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_activated_ability(ActivatedAbilityDef {
             text: "{R}: Until end of turn, another target Goblin you control gains flying and \"When this creature deals combat damage, sacrifice it.\"".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{R}").expect("valid cost"),
@@ -112,18 +121,12 @@ fn grant_flying_and_sac_trigger(
 }
 
 /// Granted "When this creature deals combat damage, sacrifice it."
-/// GAP (fidelity): no immediate per-object sacrifice Effect exists, so the
-/// sacrifice of the granted creature is scheduled for the next end step via
-/// `DelayedAction::Sacrifice` rather than firing immediately.
 fn granted_sacrifice_self(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::DelayedAction {
-        source: trig.source,
-        controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
-        action: DelayedAction::Sacrifice,
+    vec![Effect::SacrificePermanent {
+        target: trig.source,
     }]
 }

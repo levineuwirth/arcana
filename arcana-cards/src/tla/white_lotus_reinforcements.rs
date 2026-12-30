@@ -3,13 +3,14 @@
 //! White Lotus Reinforcements — `{1}{G}{W}` 2/3 Human Soldier Ally.
 //!
 //! Vigilance
-//! "Other Allies you control get +1/+1." (static anthem — not expressible
-//! with the demonstrated API; GAP'd.)
+//! "Other Allies you control get +1/+1."
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,8 +35,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "Other Allies you control get +1/+1." (continuous
-    // anthem buff; not expressible with the demonstrated API).
-
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Allies you control get +1/+1."
+    let other_allies = ObjectFilter::permanent()
+        .with_subtype_sym(ally)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            other_allies,
+            1,
+            1,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }
