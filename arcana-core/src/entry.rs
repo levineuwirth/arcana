@@ -137,6 +137,27 @@ pub(crate) enum EntryContinuation {
     },
 }
 
+/// The "enters with" clauses of a card that enters without its front face's
+/// printed abilities: a manifested card has none, and one that enters
+/// transformed has its back face's.
+fn clauses_without_the_front(request: &BattlefieldEntry, obj: &crate::objects::GameObject) -> Vec<EntersWithSpec> {
+    match &obj.back_face_characteristics {
+        Some(back) if request.transformed && !request.face_down => back_face_entry_clauses(back),
+        _ => Vec::new(),
+    }
+}
+
+/// The "enters with" clauses of a transforming card's back face. A card
+/// definition's own are its front face's, so what is left is what the rules
+/// give the face: a Saga enters with a lore counter on it (CR 715.3a). A Saga
+/// is told by its chapter abilities here, as it is for the counter each turn.
+pub(crate) fn back_face_entry_clauses(back: &Characteristics) -> Vec<EntersWithSpec> {
+    match back.saga_final_chapter {
+        Some(_) => vec![EntersWithSpec::Counters { kind: CounterKind::Lore, count: 1 }],
+        None => Vec::new(),
+    }
+}
+
 impl GameState {
     /// The zone mover has no registry argument. Cache the declarations of
     /// cards present in this game at the engine boundary. Every route onto
@@ -221,10 +242,8 @@ impl GameState {
                     .unwrap_or_default(),
             );
         }
-        // A manifested card has no printed abilities as it enters, and a card
-        // that enters transformed does not have its front face's.
         if request.face_down || request.transformed {
-            request.clauses = Some(Vec::new());
+            request.clauses = Some(clauses_without_the_front(&request, obj));
         }
         let decisions = EntryDecision::asked_by(request.clauses.as_ref().unwrap());
         if decisions.is_empty() {
@@ -278,7 +297,7 @@ impl GameState {
                 );
             }
             if request.face_down || request.transformed {
-                request.clauses = Some(Vec::new());
+                request.clauses = Some(clauses_without_the_front(&request, obj));
             }
             let decisions = EntryDecision::asked_by(request.clauses.as_ref().unwrap());
             if !decisions.is_empty() {

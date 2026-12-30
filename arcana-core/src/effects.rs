@@ -3586,6 +3586,9 @@ pub enum Condition {
     /// `object` has `at_least` counters of `kind`, or had as it left (CR
     /// 608.2h): "then if it has three or more +1/+1 counters on it".
     HasCounters { object: ObjectId, kind: CounterKind, at_least: u32 },
+    /// "If Chandra has dealt 3 or more damage this turn", counting what this
+    /// resolution has dealt.
+    DealtDamageThisTurn { source: ObjectId, at_least: u32 },
     /// "If it's a Spirit", "if that creature is a Bird, Frog, Otter, or
     /// Rat": `object` is there and matches `filter`, whose "you" is `you`.
     /// An id whose card this resolution moved is read as the permanent the
@@ -3645,6 +3648,8 @@ impl Condition {
             Condition::HasCounters { object, kind, at_least } =>
                 state.object_or_lki(*object)
                     .is_some_and(|o| o.count_counters(*kind) >= *at_least),
+            Condition::DealtDamageThisTurn { source, at_least } =>
+                crate::script::damage_dealt_by_this_turn(state, *source) >= *at_least,
             Condition::ObjectMatches { object, filter, you } => {
                 let id = state.became_this_resolution(*object).unwrap_or(*object);
                 state.objects.get(id).is_some_and(|o| filter.matches(o, state, *you))
@@ -5829,9 +5834,9 @@ fn copy_permanent(
 }
 
 /// The "enters with" and "enters tapped" clauses that a token copy of `src` has
-/// (CR 614.1c, 707.5). They are the card's front face's: a permanent showing
-/// its transformed back face or face down has none to copy. A modal back face
-/// shares them.
+/// (CR 614.1c, 707.5). The card's are its front face's; a permanent showing its
+/// transformed back face has that face's, and one face down has none to copy.
+/// A modal back face shares the card's.
 ///
 /// No choice can be asked while the token is made, so one that enters tapped
 /// unless its controller pays life or reveals a card enters tapped, as if they
@@ -5839,7 +5844,8 @@ fn copy_permanent(
 fn copied_entry_clauses(state: &GameState, src: &GameObject) -> Vec<crate::registry::EntersWithSpec> {
     use crate::registry::EntersWithSpec::{Tapped, TappedUnlessPayLife, TappedUnlessReveal};
     let transformed = src.visible_face == 1 && src.back_face_characteristics.is_some();
-    if transformed || src.status.face_down { return Vec::new(); }
+    if src.status.face_down { return Vec::new(); }
+    if transformed { return crate::entry::back_face_entry_clauses(&src.characteristics); }
     let clauses = state.entry_specs.get(&src.card_id).map_or(&[][..], Vec::as_slice);
     clauses.iter().map(|clause| match clause {
         TappedUnlessPayLife { .. } | TappedUnlessReveal { .. } => Tapped,
