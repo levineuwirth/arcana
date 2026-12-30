@@ -8811,7 +8811,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::j25::pol_jamaar_illusionist::register(reg); n += 1;
     crate::j25::psemilla_meletian_poet::register(reg); n += 1;
     crate::j25::shardless_outlander::register(reg); n += 1;
-    crate::j25::thurid_mare_of_destiny::register(reg); n += 1;
+    readers.push(crate::j25::thurid_mare_of_destiny::register(reg)); n += 1;
     crate::j25::cleon_merry_champion::register(reg); n += 1;
     crate::j25::scourge_of_the_undercity::register(reg); n += 1;
     readers.push(crate::j25::evereth_viceroy_of_plunder::register(reg)); n += 1;
@@ -15333,7 +15333,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::unk::the_faction_dragon::register(reg); n += 1;
     crate::unk::the_brewing_chef::register(reg); n += 1;
     crate::unk::azra_matchthrower::register(reg); n += 1;
-    crate::unk::stormscale_wurm::register(reg); n += 1;
+    readers.push(crate::unk::stormscale_wurm::register(reg)); n += 1;
     crate::unk::seer_of_the_bright_side::register(reg); n += 1;
     crate::unk::monet_sensei_of_the_sewers::register(reg); n += 1;
     crate::unk::your_favorite_missing_character::register(reg); n += 1;
@@ -21437,7 +21437,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::blc::steelburr_champion::register(reg); n += 1;
     crate::blc::hazel_s_brewmaster::register(reg); n += 1;
     crate::blc::arthur_marigold_knight::register(reg); n += 1;
-    crate::blc::the_odd_acorn_gang::register(reg); n += 1;
+    readers.push(crate::blc::the_odd_acorn_gang::register(reg)); n += 1;
     crate::blc::jacked_rabbit::register(reg); n += 1;
     crate::blc::scurry_of_squirrels::register(reg); n += 1;
     crate::blc::octomancer::register(reg); n += 1;

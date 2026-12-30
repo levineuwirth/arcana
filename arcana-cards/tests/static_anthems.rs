@@ -927,12 +927,16 @@ fn rundvelt_hordemaster_lets_you_cast_a_goblin_only() {
 fn suki_the_rescuer_makes_one_ally_on_your_turn() {
     for (turn_of, allies) in [(0, 1), (1, 0)] {
         let mut s = game(turn_of);
-        enter(&mut s, 0, "Suki, Courageous Rescuer");
+        let suki = enter(&mut s, 0, "Suki, Courageous Rescuer");
         let gone: Vec<ObjectId> = (0..2).map(|_| place(&mut s, 0, &plain("Bear"))).collect();
         let theirs = place(&mut s, 1, &plain("Bear"));
         let after = |s: GameState| resolve(act(s, "a pass", |a| a.is_pass()));
         Effect::ExilePermanent { target: theirs }.execute(&mut s);
         s.priority.give_to(turn_of);
+        assert!(tokens(&after(s.clone())).is_empty(), "another player's");
+        let mut without = s.clone();
+        Effect::ExilePermanent { target: suki }.execute(&mut without);
+        assert!(tokens(&after(without)).is_empty(), "Suki itself");
         let mut before = s.clone();
         Effect::ReturnToHand { target: gone[0] }.execute(&mut before);
         let mut s = after(before);

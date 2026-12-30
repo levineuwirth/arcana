@@ -57,7 +57,7 @@ const DIES: &[&str] = &[
 const LEAVES: &[&str] = &[
     "Aang, at the Crossroads", "Dour Port-Mage", "Extractor Demon",
     "Flaming Fist Officer", "Genku, Future Shaper", "Nikara, Lair Scavenger",
-    "Ninth Bridge Patrol", "Sally Sparrow", "Suki, Courageous Rescuer", "Super Shredder",
+    "Ninth Bridge Patrol", "Sally Sparrow", "Super Shredder",
     "Syr Konrad, the Grim", "Tokka & Rahzar, Unsupervised",
 ];
 
